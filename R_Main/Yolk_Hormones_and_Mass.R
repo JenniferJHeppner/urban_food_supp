@@ -57,7 +57,7 @@ ggplot(data = dat, aes(x = site, y = cort_yolk, group = trt, shape = trt)) +
                color = "black", alpha = 0.9) +
   stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.1, linewidth = 1,
                color = "black", alpha = 0.9, position = position_dodge(width = 0.9)) +
-  scale_y_continuous(name = 'Mass-Normalized Yolk Corticosterone (ng/g)', breaks = c(1,2,3,4,5,6,7)) +
+  scale_y_continuous(name = 'Yolk Corticosterone (ng/g yolk)', breaks = c(1,2,3,4,5,6,7)) +
   scale_x_discrete(name = 'Site') +
   labs(color = "Treatment") +
   scale_color_manual(values = pal1) +
@@ -69,14 +69,24 @@ ggplot(data = dat, aes(x = site, y = cort_yolk, group = trt, shape = trt)) +
                                 colour="black",face = "bold",vjust = 1),
     legend.text = element_text(size=13))
 
-# Basic plot of Mass-Normalized Yolk Corticosterone Concentration across laying sequence
-ggplot(dat, aes(x = layorder, y = cort_yolk, color = trt, group = trt)) +
-  geom_point(aes(color=trt), position = position_jitterdodge(dodge.width = 0.5)) +
+# Mass-Normalized Yolk Corticosterone Concentration across laying sequence
+ggplot(yolk_hormones, aes(x = layorder, y = cort_yolk, color = trt, group = trt, shape = trt)) +
+  geom_jitter(aes(color=trt, shape = trt), size = 3, alpha = 0.7, position = position_jitterdodge(dodge.width = 0.5)) +
   geom_smooth(method = "lm", aes(colour = trt)) +
   facet_wrap(~site)+
-  scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9)) +
-  theme_classic()
- 
+  scale_y_continuous(name = 'Yolk Corticosterone (ng/g yolk)', breaks = c(2,3,4,5,6,7)) +
+  scale_x_continuous(name = 'Layorder', breaks = c(1,2,3,4,5,6)) +
+  labs(color = "Treatment") +
+  scale_color_manual(values = pal2) +
+  theme_classic() +
+  theme(
+    axis.text = element_text(size = 15, face = "bold"),
+    axis.title = element_text(size = 17, colour = "black", face = "bold"),
+    legend.title = element_text(size = 18,
+                                colour="black",face = "bold",vjust = 1),
+    legend.text = element_text(size=13),
+    legend.position = "none") 
+
 
 #########
 # Generalized Linear Mixed Effect Model of Mass-Normalized Yolk Corticosterone Concentration
@@ -108,7 +118,7 @@ ggplot(data = dat, aes(x = site, y = test_yolk, group = trt, shape = trt)) +
                color = "black", alpha = 0.9) +
   stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.1, linewidth = 1,
                color = "black", alpha = 0.9, position = position_dodge(width = 0.9)) +
-  scale_y_continuous(name = 'Mass-Normalized Yolk Testosterone (ng/g)', breaks = c(2,4,6,8,10,12,14,16)) +
+  scale_y_continuous(name = 'Yolk Testosterone (ng/g yolk)', breaks = c(2,4,6,8,10,12,14,16)) +
   scale_x_discrete(name = 'Site') +
   labs(color = "Treatment") +
   scale_color_manual(values = pal2[2:3]) +
@@ -121,13 +131,23 @@ ggplot(data = dat, aes(x = site, y = test_yolk, group = trt, shape = trt)) +
     legend.text = element_text(size=13),
     legend.position = "none")
 
-# Basic plot of Mass-Normalized Yolk Testosterone Concentration across laying sequence
-ggplot(dat, aes(x = layorder, y = test_yolk, color = trt, group = trt)) +
-  geom_point(aes(color=trt), position = position_jitterdodge(dodge.width = 0.5)) +
+# Mass-Normalized Yolk Testosterone Concentration across laying sequence
+ggplot(yolk_hormones, aes(x = layorder, y = test_yolk, color = trt, group = trt, shape = trt)) +
+  geom_jitter(aes(color=trt, shape = trt), size = 3, alpha = 0.7, position = position_jitterdodge(dodge.width = 0.5)) +
   geom_smooth(method = "lm", aes(colour = trt)) +
   facet_wrap(~site)+
-  scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9)) +
-  theme_classic()
+  scale_y_continuous(name = 'Yolk Testosterone (ng/g yolk)', breaks = c(1,3,5,7,9,11,13,15)) +
+  scale_x_continuous(name = 'Layorder', breaks = c(1,2,3,4,5,6)) +
+  labs(color = "Treatment") +
+  scale_color_manual(values = pal2[2:3]) +
+  theme_classic() +
+  theme(
+    axis.text = element_text(size = 15, face = "bold"),
+    axis.title = element_text(size = 17, colour = "black", face = "bold"),
+    legend.title = element_text(size = 18,
+                                colour="black",face = "bold",vjust = 1),
+    legend.text = element_text(size=13),
+    legend.position = "none")
 
 
 ########
@@ -159,7 +179,7 @@ ggplot(data = dat, aes(x = site, y = t4_yolk, group = trt, shape = trt)) +
                color = "black", alpha = 0.9) +
   stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.1, linewidth = 1,
                color = "black", alpha = 0.9, position = position_dodge(width = 0.9)) +
-  scale_y_continuous(name = 'Mass-Normalized Yolk Thyroxine (ng/g)', breaks = c(0,1,2,3,4,5,6,7,8,9)) +
+  scale_y_continuous(name = 'Yolk Thyroxine (ng/g yolk)', breaks = c(0,1,2,3,4,5,6,7,8,9)) +
   scale_x_discrete(name = 'Site') +
   labs(color = "Treatment") +
   scale_color_manual(values = pal3) +
@@ -172,13 +192,24 @@ ggplot(data = dat, aes(x = site, y = t4_yolk, group = trt, shape = trt)) +
     legend.text = element_text(size=13),
     legend.position = "none")
 
-# Basic plot of Mass-Normalized Yolk Thyroxine Concentration across laying sequence
-ggplot(dat, aes(x = layorder, y = t4_yolk, color = trt, group = trt)) +
-  geom_point(aes(color=trt), position = position_jitterdodge(dodge.width = 0.5)) +
+# Mass-Normalized Yolk Thyroxine Concentration across laying sequence
+ggplot(yolk_hormones, aes(x = layorder, y = t4_yolk, color = trt, group = trt, shape = trt)) +
+  geom_jitter(aes(color=trt, shape = trt), size = 3, alpha = 0.8, position = position_jitterdodge(dodge.width = 0.5)) +
   geom_smooth(method = "lm", aes(colour = trt)) +
   facet_wrap(~site)+
-  scale_y_continuous(breaks = c(0,1,2,3,4,5,6,7,8,9)) +
-  theme_classic()
+  scale_y_continuous(name = 'Yolk Thyroxine (ng/g yolk)', breaks = c(0,1,2,3,4,5,6,7,8,9)) +
+  scale_x_continuous(name = 'Layorder', breaks = c(1,2,3,4,5,6)) +
+  labs(color = "Treatment") +
+  scale_color_manual(values = pal3) +
+  theme_classic() +
+  theme(
+    axis.text = element_text(size = 15, face = "bold"),
+    axis.title = element_text(size = 17, colour = "black", face = "bold"),
+    legend.title = element_text(size = 18,
+                                colour="black",face = "bold",vjust = 1),
+    legend.text = element_text(size=13),
+    legend.position = "none")
+
 
 
 #################################
