@@ -23,9 +23,10 @@ yolk_hormones$nest <- as.factor(yolk_hormones$nest)
 yolk_hormones$site <- as.factor(yolk_hormones$site)
 yolk_hormones$trt <- as.factor(yolk_hormones$trt)
 yolk_hormones$layorder <- as.numeric(yolk_hormones$layorder)
-yolk_hormones$cort <- as.numeric(yolk_hormones$cort)
-yolk_hormones$test <- as.numeric(yolk_hormones$test)
-yolk_hormones$t4 <- as.numeric(yolk_hormones$t4)
+yolk_hormones$cort <- as.numeric(yolk_hormones$cort_ng.g_yolk) # Mass-Normalized Yolk Corticosterone Concentration
+yolk_hormones$test <- as.numeric(yolk_hormones$test_ng.g_yolk) # Mass-Normalized Yolk Testoerone Concentration
+yolk_hormones$t4 <- as.numeric(yolk_hormones$t4_ng.g_yolk) # Mass-Normalized Yolk Thyroxine Concentration
+
 
 # Rename groups
 levels(yolk_hormones$site)
@@ -42,7 +43,7 @@ yolk_cort <- ggplot(data = yolk_hormones, aes(x = site, y = cort, group = trt, s
                color = "black", alpha = 0.9) +
   stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.1, linewidth = 1,
                color = "black", alpha = 0.9, position = position_dodge(width = 0.9)) +
-  scale_y_continuous(name = 'Yolk Corticosterone (ng/mL)', breaks = c(2,3,4,5,6,7)) +
+  scale_y_continuous(name = 'Yolk Corticosterone (ng/g yolk)', breaks = c(2,3,4,5,6,7)) +
   scale_x_discrete(name = 'Site') +
   labs(color = "Treatment") +
   scale_color_manual(values = pal1) +
@@ -65,7 +66,7 @@ yolk_test <- ggplot(data = yolk_hormones, aes(x = site, y = test, group = trt, s
                color = "black", alpha = 0.9) +
   stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.1, linewidth = 1,
                color = "black", alpha = 0.9, position = position_dodge(width = 0.9)) +
-  scale_y_continuous(name = 'Yolk Testosterone (ng/mL)', breaks = c(2,4,6,8,10,12,14,16)) +
+  scale_y_continuous(name = 'Yolk Testosterone (ng/g yolk)', breaks = c(2,4,6,8,10,12,14,16)) +
   scale_x_discrete(name = 'Site') +
   labs(color = "Treatment") +
   scale_color_manual(values = pal2[2:3]) +
@@ -88,7 +89,7 @@ yolk_t4 <- ggplot(data = yolk_hormones, aes(x = site, y = t4, group = trt, shape
                color = "black", alpha = 0.9) +
   stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.1, linewidth = 1,
                color = "black", alpha = 0.9, position = position_dodge(width = 0.9)) +
-  scale_y_continuous(name = 'Yolk Thyroxine (ng/mL)', breaks = c(0,1,2,3,4,5,6,7)) +
+  scale_y_continuous(name = 'Yolk Thyroxine (ng/g yolk)', breaks = c(0,1,2,3,4,5,6,7,8,9)) +
   scale_x_discrete(name = 'Site') +
   labs(color = "Treatment") +
   scale_color_manual(values = pal3) +
@@ -207,30 +208,6 @@ frass <- subset(frass, Julian < 208)
 levels(frass$site)
 levels(frass$site) <- c("Natural", "Rural", "Urban")
 
-ggplot(data = frass, aes(x = Julian, y = biomass, colour = site, fill = site)) +
-  stat_summary(size = 1, linewidth = 1) +
-  stat_summary(fun = mean, geom = "line", linewidth = 1.5) +
-  scale_color_manual(
-    name = "Site",
-    values = c("#008176", "darkorange", "#999999"),
-    labels = c("Natural", "Rural", "Urban")) +
-  scale_fill_manual(
-    name = "Site",
-    values = c("#008176", "darkorange", "#999999"),
-    labels = c("Natural", "Rural", "Urban")) +
-  scale_y_continuous(name = 'Caterpillar Biomass (g/m\u00b2)') +
-  scale_x_continuous(name = 'Julian Date') +
-  theme_classic() +
-  theme(plot.title = element_text(size = 25, hjust = 0.5, colour="black", face = "bold"),
-        axis.text = element_text(size = 20, face = "bold"),
-        axis.title = element_text(size = 20, colour = "black", face = "bold"),
-        # Optional: Increase legend text size to match your beefy axis labels
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.text = element_text(size = 16))
-#ggsave("Frass_Figure.png", width = 300, height = 200, units = "mm")
-
-
-
 frass_biomass <- ggplot(data = frass, aes(x = Julian, y = biomass, colour = site, fill = site)) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "black", linewidth = 0.5) +
   stat_summary(size = 1, linewidth = 1) +
@@ -281,7 +258,6 @@ frass_biomass <- ggplot(data = frass, aes(x = Julian, y = biomass, colour = site
         axis.text = element_text(size = 20, face = "bold"),
         axis.title = element_text(size = 20, colour = "black", face = "bold"),
         legend.position = "none")
-
 frass_biomass
 
 
